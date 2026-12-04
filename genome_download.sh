@@ -15,3 +15,7 @@ tail -n +2 advsearch_bacdive_{DATE}.csv | cut -d',' -f6 | tr -d '\r"' | sed 's/^
 #Download and unzip genomes from NCBI (requires NCBI's datasets tool)
 datasets download genome accession --inputfile accessions.txt --include genome --filename genomes.zip
 unzip genomes.zip -d genomes
+
+#Extract genome fasta files to unique directory
+mkdir -p all_genomes
+cp ./genomes/ncbi_dataset/data/GCA*/*.fna ./all_genomes
